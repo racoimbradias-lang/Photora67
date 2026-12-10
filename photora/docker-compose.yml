@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: photora
+      POSTGRES_PASSWORD: photora
+      POSTGRES_DB: photora
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/002_photos.sql:/docker-entrypoint-initdb.d/02-photos.sql:ro
+      - ./db/003_auth_tokens.sql:/docker-entrypoint-initdb.d/03-auth-tokens.sql:ro
+      - ./db/004_thumbs.sql:/docker-entrypoint-initdb.d/04-thumbs.sql:ro
+      - ./db/005_profile.sql:/docker-entrypoint-initdb.d/05-profile.sql:ro
+volumes:
+  pgdata:
